@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa de Reclamações - Escola Secundária de Kuphe</title>
+    
+    <style>
+        /* ==================== ESTILOS CSS ==================== */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #2980b9;
+            --accent-color: #e67e22;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f1c40f;
+            --danger-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+        }
+
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -20px auto 40px;
+            padding: 0 15px;
+        }
+
+        /* Abas de Navegação */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background-color: white;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .card-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .card-box h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--light-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Formulário */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button.btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        button.btn-submit:hover {
+            background-color: #d35400;
+        }
+
+        /* Lista de Reclamações */
+        .ticket-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ticket-item {
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid var(--secondary-color);
+            border-radius: 6px;
+            padding: 15px;
+            background-color: #fafafa;
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .ticket-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .badge-pendente { background-color: var(--danger-color); }
+        .badge-analise { background-color: var(--warning-color); color: #333; }
+        .badge-resolvido { background-color: var(--success-color); }
+
+        .ticket-meta {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .ticket-body {
+            margin-bottom: 12px;
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #eee;
+        }
+
+        .direction-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #edf2f7;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .direction-actions label {
+            font-size: 0.85rem;
+        }
+
+        #feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="header">
+        <h1>Caixa de Reclamações da Escola Secundária de Kuphe</h1>
+        <p>Voz do Aluno e Apoio Pedagógico by Prof: AJ</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Botões de Alternância entre Aluno e Direção -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="alternarAba('aluno')">Área do Aluno (Submeter e Acompanhar)</button>
+            <button class="tab-btn" onclick="alternarAba('direcao')">Painel da Direção (Atendimento)</button>
+        </div>
+
+        <!-- ================= PÁGINA DO ALUNO ================= -->
+        <div id="aba-aluno">
+            
+            <!-- Formulário de Envio -->
+            <div class="card-box">
+                <h2>Apresentar Preocupação ou Dificuldade</h2>
+                <p>Utilize este formulário para relatar problemas na turma, dificuldades em disciplinas ou sugestões de melhoria para a Direção.</p>
+                
+                <form id="complaintForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">Nome do Aluno (Opcional):</label>
+                            <input type="text" id="nome" placeholder="Deixe em branco para Anónimo">
+                        </div>
+                        <div class="form-group">
+                            <label for="turma">Turma / Classe:</label>
+                            <input type="text" id="turma" placeholder="Ex: 10ª Classe - Turma B" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="categoria">Categoria da Dificuldade:</label>
+                            <select id="categoria" required>
+                                <option value="">Selecione uma categoria...</option>
+                                <option value="Compreensão de Disciplina">Dificuldades numa Disciplina/Matéria</option>
+                                <option value="Convivência / Bullying">Convivência / Clima de Sala</option>
+                                <option value="Infraestrutura / Material">Falta de Material / Carteiras / Sala</option>
+                                <option value="Apoio Pedagógico">Necessidade de Aulas de Apoio</option>
+                                <option value="Outro">Outro Assunto</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="disciplina">Disciplina Relacionada (se aplicável):</label>
+                            <input type="text" id="disciplina" placeholder="Ex: Matemática, Física...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricao">Descreva detalhadamente a preocupação:</label>
+                        <textarea id="descricao" placeholder="Explique com clareza a dificuldade enfrentada pela turma ou por si..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Submeter para a Direção</button>
+                </form>
+
+                <div id="feedback"></div>
+            </div>
+
+            <!-- Acompanhamento dos Alunos em Tempo Real -->
+            <div class="card-box">
+                <h2>Estado das Reclamações Submetidas</h2>
+                <p>Acompanhe aqui o andamento e as respostas da Direção Escolar:</p>
+                
+                <div id="studentContainer" class="ticket-list">
+                    <!-- As reclamações e estados serão exibidos aqui dinamicamente -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= PAINEL DA DIREÇÃO ================= -->
+        <div id="aba-direcao" class="card-box hidden">
+            <h2>Acompanhamento da Direção Escolar</h2>
+            <p>Gestão e atualização do estado das preocupações submetidas pelos alunos.</p>
+
+            <div id="ticketContainer" class="ticket-list">
+                <!-- As reclamações com botões de alteração serão carregadas aqui -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= LÓGICA JAVASCRIPT ================= -->
+    <script>
+        // Lista inicial de dados simulados
+        let reclamacoes = [
+            {
+                id: 101,
+                aluno: "Anónimo",
+                turma: "10ª Classe - Turma A",
+                categoria: "Compreensão de Disciplina",
+                disciplina: "Matemática",
+                descricao: "A maioria da turma está com dificuldades em acompanhar os exercícios de trigonometria. Pedimos a possibilidade de uma aula de apoio.",
+                status: "Pendente",
+                data: "03/09/2026"
+            },
+            {
+                id: 102,
+                aluno: "Maria João",
+                turma: "11ª Classe - Turma C",
+                categoria: "Infraestrutura / Material",
+                disciplina: "Geral",
+                descricao: "Faltam carteiras suficientes na nossa sala, o que faz com que alguns alunos tenham de escrever no colo durante os blocos de aulas.",
+                status: "Em Análise",
+                data: "02/09/2026"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarTodasListas();
+
+            // Submissão do Formulário do Aluno
+            const form = document.getElementById('complaintForm');
+            const feedback = document.getElementById('feedback');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nomeInput = document.getElementById('nome').value.trim();
+                const novaReclamacao = {
+                    id: Date.now(),
+                    aluno: nomeInput === "" ? "Anónimo" : nomeInput,
+                    turma: document.getElementById('turma').value,
+                    categoria: document.getElementById('categoria').value,
+                    disciplina: document.getElementById('disciplina').value || "Não especificada",
+                    descricao: document.getElementById('descricao').value,
+                    status: "Pendente",
+                    data: new Date().toLocaleDateString('pt-PT')
+                };
+
+                // Adiciona ao início da lista de reclamações
+                reclamacoes.unshift(novaReclamacao);
+                renderizarTodasListas();
+
+                // Mensagem de sucesso
+                feedback.style.color = '#27ae60';
+                feedback.textContent = 'Sua preocupação foi enviada com sucesso! A Direção analisará o caso.';
+                form.reset();
+
+                setTimeout(() => { feedback.textContent = ''; }, 4000);
+            });
+        });
+
+        // Atualiza tanto a lista da Direção como a visualização dos Alunos
+        function renderizarTodasListas() {
+            renderizarPainelDirecao();
+            renderizarAcompanhamentoAlunos();
+        }
+
+        // 1. Renderiza o Painel de Gestão da Direção
+        function renderizarPainelDirecao() {
+            const container = document.getElementById('ticketContainer');
+            container.innerHTML = '';
+
+            if (reclamacoes.length === 0) {
+                container.innerHTML = '<p>Nenhuma preocupação registada até ao momento.</p>';
+                return;
+            }
+
+            reclamacoes.forEach(ticket => {
+                const badgeClass = getBadgeClass(ticket.status);
+
+                const ticketHTML = `
+                    <div class="ticket-item">
+                        <div class="ticket-header">
+                            <span class="ticket-title">[${ticket.categoria}] - ${ticket.turma}</span>
+                            <span class="badge ${badgeClass}">${ticket.status}</span>
+                        </div>
+                        <div class="ticket-meta">
+                            <strong>Enviado por:</strong> ${ticket.aluno} | 
+                            <strong>Disciplina:</strong> ${ticket.disciplina} | 
+                            <strong>Data:</strong> ${ticket.data}
+                        </div>
+                        <div class="ticket-body">
+                            "${ticket.descricao}"
+                        </div>
+                        <div class="direction-actions">
+                            <label><strong>Atualizar Estado (Direção):</strong></label>
+                            <select onchange="atualizarStatus(${ticket.id}, this.value)">
+                                <option value="Pendente" ${ticket.status === 'Pendente' ? 'selected' : ''}>Pendente</option>
+                                <option value="Em Análise" ${ticket.status === 'Em Análise' ? 'selected' : ''}>Em Análise</option>
+                                <option value="Resolvido" ${ticket.status === 'Resolvido' ? 'selected' : ''}>Resolvido / Atendido</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += ticketHTML;
+            });
+        }
+
+        // 2. Renderiza a Área dos Alunos (onde veem o estado de cada caso)
+        function renderizarAcompanhamentoAlunos() {
+            const container = document.getElementById('studentContainer');
+            container.innerHTML = '';
+
+            if (reclamacoes.length === 0) {
+                container.innerHTML = '<p>Ainda não há reclamações submetidas.</p>';
+                return;
+            }
+
+            reclamacoes.forEach(ticket => {
+                const badgeClass = getBadgeClass(ticket.status);
+
+                const studentHTML = `
+                    <div class="ticket-item">
+                        <div class="ticket-header">
+                            <span class="ticket-title">[${ticket.categoria}] - ${ticket.turma}</span>
+                            <span class="badge ${badgeClass}">${ticket.status}</span>
+                        </div>
+                        <div class="ticket-meta">
+                            <strong>Aluno:</strong> ${ticket.aluno} | 
+                            <strong>Disciplina:</strong> ${ticket.disciplina} | 
+                            <strong>Data:</strong> ${ticket.data}
+                        </div>
+                        <div class="ticket-body">
+                            "${ticket.descricao}"
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += studentHTML;
+            });
+        }
+
+        // Função utilitária para definir a cor da etiqueta de estado
+        function getBadgeClass(status) {
+            if (status === 'Pendente') return 'badge-pendente';
+            if (status === 'Em Análise') return 'badge-analise';
+            if (status === 'Resolvido') return 'badge-resolvido';
+            return 'badge-pendente';
+        }
+
+        // Função chamada quando a Direção altera o menu de estado
+        function atualizarStatus(id, novoStatus) {
+            const ticket = reclamacoes.find(t => t.id === id);
+            if (ticket) {
+                ticket.status = novoStatus;
+                renderizarTodasListas();
+            }
+        }
+
+        // Alternar visualização entre Abas
+        function alternarAba(aba) {
+            const btnAluno = document.querySelectorAll('.tab-btn')[0];
+            const btnDirecao = document.querySelectorAll('.tab-btn')[1];
+            const secAluno = document.getElementById('aba-aluno');
+            const secDirecao = document.getElementById('aba-direcao');
+
+            if (aba === 'aluno') {
+                btnAluno.classList.add('active');
+                btnDirecao.classList.remove('active');
+                secAluno.classList.remove('hidden');
+                secDirecao.classList.add('hidden');
+            } else {
+                btnDirecao.classList.add('active');
+                btnAluno.classList.remove('active');
+                secDirecao.classList.remove('hidden');
+                secAluno.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
